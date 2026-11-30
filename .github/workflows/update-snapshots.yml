@@ -1,0 +1,37 @@
+# Erzeugt die Referenzbilder der visuellen Tests unter Linux – derselben Umgebung,
+# in der die CI vergleicht (Schriftglättung unterscheidet sich von Windows/macOS).
+# Start: Actions → "Update visual snapshots" → Run workflow (oder `gh workflow run`).
+# Ergebnis: Artefakt "linux-snapshots" mit den PNGs aus tests/*-snapshots/ zum Einchecken.
+
+name: Update visual snapshots
+
+on:
+  workflow_dispatch:
+
+# Read-only token: the workflow only reads the code, it never writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit
+
+      - name: Referenzbilder neu schreiben (nur visuelle Tests)
+        run: npx playwright test -g "visual" --update-snapshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-snapshots
+          path: tests/*-snapshots/*-linux.png
+          retention-days: 7

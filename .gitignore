@@ -1,0 +1,31 @@
+# Abhängigkeiten und Build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Testlauf-Artefakte (Playwright)
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Mess- und Belegdateien der Qualitätssicherung
+# (qa-evidence/ und qa-screenshots/ bleiben bewusst versioniert — sie sind der
+#  Nachweis zu den Prüfberichten, nicht Wegwerfmaterial.)
+.qa-tmp/
+
+# Werkzeuge und Umgebung
+.vercel
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+.vercel
+
+# Local scratch screenshots of the build phase
+qa-evidence/agent2/
+
+.vercel
+.env*

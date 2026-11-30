@@ -1,0 +1,18 @@
+{
+  /*
+   * EIGENE TYPPRÜFUNG FÜR DIE PRÜFSCHICHT.
+   *
+   * `tsconfig.json` steht auf `"include": ["src"]` — die gesamte
+   * Playwright-Suite wurde damit NIE typgeprüft. Aufgefallen ist das erst,
+   * als zwei offensichtlich kaputte Bearbeitungen (`k is not defined`, eine
+   * fehlende Variablendeklaration) glatt durch `tsc --noEmit` gingen und erst
+   * der Testlauf sie fand. Eine Prüfschicht, die selbst ungeprüft ist, ist
+   * genau die Stelle, an der ein Fehler am längsten unbemerkt bleibt.
+   *
+   * Bewusst eine eigene Datei statt `"include": ["src", "tests"]`: Vite liest
+   * `tsconfig.json`, und dessen Auflösung soll sich nicht ändern, nur weil
+   * die Tests mitgeprüft werden.
+   */
+  "extends": "./tsconfig.json",
+  "include": ["tests", "playwright.config.ts"]
+}
