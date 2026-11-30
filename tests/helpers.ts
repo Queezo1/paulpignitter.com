@@ -13,7 +13,8 @@ export async function settle(page: Page, ms = 1600) {
  * nach dem gestaffelten Shader-Kompilieren (Desktop ~2 s); bis dahin trägt das
  * Brücken-Poster den Slot. Rückgabe: "live" | "fallback".
  */
-export async function waitMotifLive(page: Page, timeout = 12_000): Promise<"live" | "fallback"> {
+// CI runners have no GPU: the 3D layer can take much longer to come up there.
+export async function waitMotifLive(page: Page, timeout = process.env.CI ? 30_000 : 12_000): Promise<"live" | "fallback"> {
   await page.waitForFunction(
     () => {
       const d = document.documentElement.dataset;
